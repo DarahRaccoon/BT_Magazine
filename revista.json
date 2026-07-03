@@ -1,0 +1,42 @@
+{
+    "numeros": [
+        {
+            "numero": 0,
+            "fecha": "Agosto 2026",
+            "portada": "Revista/Números/No_0/Portada.jpg",
+            "articulos": [
+                "Uso de hojas de árbol para la creación de macetas biodegradables",
+                "Valorización de la col y los residuos de café en bebidas fermentadas probióticas de origen vegetal",
+                "Potencial terapéutico del uso de adaptógenos en el manejo del estrés y la ansiedad"
+            ],
+            "archivoPDF": "Revista/Números/No_0/No_0.pdf",
+            "archivoHTML": "Revista/Números/No_0/No_0.html"
+        },
+        {
+            "numero": 1,
+            "fecha": "Mayo 2027",
+            "portada": "Revista/Números/No_1/Portada.jpg",
+            "articulos": [
+                "Entrevista: El futuro de la biotecnología en México",
+                "Investigación: Nuevas técnicas de edición genética",
+                "Opinión: Ética en la investigación biomédica",
+                "Actualidad: Avances en terapia génica"
+            ],
+            "archivoPDF": "Revista/Números/No_1/No_1.pdf",
+            "archivoHTML": "Revista/Números/No_1/No_1.html"
+        },
+        {
+            "numero": 2,
+            "fecha": "Agosto 2027",
+            "portada": "Revista/Números/No_2/Portada.jpg",
+            "articulos": [
+                "Biotecnología agrícola: Alimentos del futuro",
+                "Perfil: Investigadora del mes",
+                "Tecnología: Nuevos dispositivos de laboratorio",
+                "Sostenibilidad: Bioplásticos y economía circular"
+            ],
+            "archivoPDF": "Revista/Números/No_2/No_2.pdf",
+            "archivoHTML": "Revista/Números/No_2/No_2.html"
+        }
+    ]
+}

@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BT_Magazine</title>
+    
+    <!-- Metaetiquetas para SEO y presentación en redes -->
+    <meta name="description" content="Archivo de recursos de estudio de asignaturas para Ingeniería en biotecnología.">
+    <meta property="og:title" content="BT_Archive">
+    <meta property="og:description" content="Recursos de estudio colaborativos y de acceso abierto">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- Encabezado con navegación -->
+
+    <main-header></main-header>
+
+    <main>
+        <!-- Sección de inicio con presentación -->
+        <section id="inicio" class="hero" style="background-image: url(website_resources/images/hero_background.jpg);">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h2 class="hero__title">Revista de Ingeniería en Biotecnología</h2>
+                    <p class="hero__subtitle">Publicaciones académicas en el campo de la biotecnología.<br>Por y para alumnos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: ¿Qué es este proyecto? -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="grid grid--2cols grid--center" style="gap: 3rem;">
+                    <div class="hero__content" style="max-width: 100%;">
+                        <h2 class="section-header__title">¿Qué es este proyecto?</h2>
+                        <p class="section-header__subtitle">Este proyecto busca recopilar recursos que puedan ser de ayuda para los estudiantes y docentes de la carrera de Ingeniería en Biotecnología en la Universidad Politécnica de Sinaloa (UPSIN).</p>
+                        <p class="section-header__subtitle">Todo el contenido está disponible para su consulta y descarga gratuita en esta web.<br>Algunos recursos se recopilan también en Google Drive para mayor accesibilidad.</p>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="https://drive.google.com/drive/folders/1ylnkT1cZclkQx6U-h9yV3klgNi5hbAGD?usp=sharing" target="_blank" class="btn btn--secondary" style="margin-top: 2rem;">Repositorio en Google Drive <i class="fa-brands fa-google-drive"></i></a>
+                        </div>
+                    </div>
+                    <div class="media media--cover media--5-3">
+                        <img src="https://images.pexels.com/photos/256455/pexels-photo-256455.jpeg" alt="Ilustración alusiva a una biblioteca">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ¿Cómo colaborar? -->
+        <section class="section section-gray">
+            <div class="container">
+                <div class="grid grid--2cols grid--center" style="gap: 3rem; direction: rtl;">
+                    <div class="hero__content" style="max-width: 100%; direction: ltr;">
+                        <h2 class="section-header__title">¿Cómo colaborar?</h2>
+                        <p class="section-header__subtitle">Todo el contenido del proyecto es de código abierto y está alojado en GitHub. Cualquier persona puede contribuir mejorando los recursos existentes, corrigiendo errores o añadiendo nuevo contenido.</p>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="0_html/colaborar.html" class="btn btn--primary">Colabora aquí <i class="fa-solid fa-people-carry-box"></i></a>
+                            <a href="https://github.com/DarahRaccoon/Summaries" target="_blank" class="btn btn--outline">Ver contenido en GitHub <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="media media--cover media--5-3">
+                        <img src="https://images.pexels.com/photos/10677236/pexels-photo-10677236.jpeg" alt="Ilustración de colaboración">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Licencia abierta -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="grid grid--2cols grid--center" style="gap: 3rem;">
+                    <div class="hero__content">
+                        <h2 class="section-header__title">Contenido abierto y libre</h2>
+                        <p class="section-header__subtitle">Este proyecto busca mantener todo el contenido abierto y libre para la comunidad estudiantil, por ello está bajo licencia <strong>CC-BY-SA 4.0</strong>, lo que significa que puedes compartirlo y adaptarlo libremente, así como realizar actividades comerciales con él, siempre que reconozcas la autoría y compartas bajo la misma licencia.</p>
+                    </div>
+                    <div class="media media--cover media--5-3">
+                        <img src="https://images.pexels.com/photos/3782228/pexels-photo-3782228.jpeg" alt="Ilustración de licencia abierta">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+
+    <main-footer></main-footer>
+
+    <script>
+        
+        // Cargar y definir componentes ANTES de que se rendericen
+        
+        (async function loadComponents() {
+            try {
+                const response = await fetch('componentes.html');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar componentes.html`);
+                
+                const html = await response.text();
+                
+                // Crear un contenedor temporal para extraer templates y script
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                
+                // Agregar los templates al body
+                const templates = temp.querySelectorAll('template');
+                templates.forEach(template => {
+                    document.body.appendChild(template.cloneNode(true));
+                });
+                
+                // Ejecutar el script que define los custom elements
+                const scripts = temp.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+                
+                console.log('Componentes cargados correctamente');
+            } catch (error) {
+                console.error('Error cargando componentes:', error);
+                // Fallback visual para desarrollo
+                document.body.insertAdjacentHTML('afterbegin', 
+                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer. Verifica que components.html existe.</div>'
+                );
+            }
+        })();
+    </script>
+    
+</body>
+</html><!-- components.html -->
+
+<template id="header-template">
+
+    <header class="header">
+        <div class="container header__container">
+            <div class="logo">
+                <a href="index.html" class="nav__link">
+                    <h1><span class="logo__text"><i class="fa-solid fa-book-open-reader"></i> BT_Magazine</span></h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="para_leer.html" class="nav__link">Para Leer</a></li>
+                    <li><a href="para_enviar.html" class="nav__link">Para enviar</a></li>
+                    <li><a href="licencia.html" class="nav__link"><i class="fa-brands fa-creative-commons"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+</template>
+
+<template id="footer-template">
+    
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__info">
+                <p>© 2024 - Vazquez Bernal David Ernesto - Estudiante de Biotecnología</p>
+                <p>Archivo de revista de Ingeniería en Biotecnología de UPSIN, con código fuente disponible en <a href="https://github.com/DarahRaccoon/Bt_Magazine" target="_blank" class="footer__link">GitHub</a></p>
+            </div>
+            <div class="footer__license">
+                <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+                    <img alt="Licencia Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" />
+                </a>
+            </div>
+        </div>
+    </footer>
+</template>
+
+<script>
+    class HeaderComponent extends HTMLElement {
+        connectedCallback() {
+            const template = document.getElementById('header-template');
+            this.appendChild(template.content.cloneNode(true));
+        }
+    }
+    
+    class FooterComponent extends HTMLElement {
+        connectedCallback() {
+            const template = document.getElementById('footer-template');
+            this.appendChild(template.content.cloneNode(true));
+        }
+    }
+    
+    customElements.define('main-header', HeaderComponent);
+    customElements.define('main-footer', FooterComponent);
+</script><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Estudiantil - BT_Archive</title>
+    
+    <meta name="description" content="Revista estudiantil de Ingeniería en Biotecnología - Artículos, investigaciones y más.">
+    <meta property="og:title" content="Revista Estudiantil - BT_Archive">
+    <meta property="og:description" content="Publicaciones mensuales de la comunidad de biotecnología">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <main-header></main-header>
+
+    <main>
+        <section id="inicio" class="hero" style="background-image: url(website_resources/images/publicaciones.jpg);">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Publicaciones</h1>
+                    <p class="hero__subtitle">Explora las publicaciones la comunidad de Ingeniería en Biotecnología.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="numeros" class="section section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-header__title"><i class="fa-solid fa-newspaper"></i> Números publicados</h2>
+                    <p class="section-header__subtitle">Descarga o visualiza cada número completo de nuestra revista estudiantil.</p>
+                </div>
+                
+                <div id="cards-container" class="grid grid--auto-fit">
+                    <div style="text-align: center; padding: 2rem; grid-column: 1 / -1;">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando números de la revista...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main-footer></main-footer>
+
+    <script>
+        // Función para cargar datos desde JSON externo
+        async function cargarRevista() {
+            const container = document.getElementById('cards-container');
+            
+            try {
+                const response = await fetch('revista.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar revista.json`);
+                
+                const data = await response.json();
+                const numeros = data.numeros;
+                
+                // Ordenar por número (más reciente primero)
+                numeros.sort((a, b) => b.numero - a.numero);
+                
+                let cardsHTML = '';
+                
+                numeros.forEach(num => {
+                    let articulosHTML = '';
+                    num.articulos.forEach(articulo => {
+                        articulosHTML += `<li>${escapeHtml(articulo)}</li>`;
+                    });
+                    
+                    cardsHTML += `
+                        <article class="card">
+                            <div class="media media--cover media--16-9">
+                                ${num.portada ? 
+                                    `<img src="${num.portada}" alt="Portada Revista N° ${num.numero}" loading="lazy">` :
+                                    `<div class="card__preview-placeholder">
+                                        <i class="fas fa-book-open"></i>
+                                        <span>Portada N° ${num.numero}</span>
+                                    </div>`
+                                }
+                            </div>
+                            
+                            <div class="card__content">
+                                <h2 class="card__number">Número ${num.numero}</h2>
+                                <div class="card__date">
+                                    <i class="fas fa-calendar-alt"></i> ${escapeHtml(num.fecha)}
+                                </div>
+                                
+                                <ul class="card__articles">
+                                    ${articulosHTML}
+                                </ul>
+                                
+                                <div class="card__footer">
+                                    <a href="${num.archivoPDF}" class="btn btn--primary" target="_blank">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </a>
+                                    <a href="${num.archivoPDF}" class="btn btn--secondary" target="_blank" download>
+                                        <i class="fas fa-download"></i> Descargar
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                });
+                
+                container.innerHTML = cardsHTML;
+                
+            } catch (error) {
+                console.error('Error cargando revista:', error);
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; grid-column: 1 / -1; color: #d32f2f;">
+                        <i class="fas fa-exclamation-triangle"></i> Error al cargar los números de la revista.
+                        <br>Por favor, recarga la página o contacta al administrador.
+                    </div>
+                `;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Cargar componentes y luego la revista
+        (async function loadComponents() {
+            try {
+                const response = await fetch('componentes.html');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar componentes.html`);
+                
+                const html = await response.text();
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                
+                const templates = temp.querySelectorAll('template');
+                templates.forEach(template => {
+                    document.body.appendChild(template.cloneNode(true));
+                });
+                
+                const scripts = temp.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+                
+                console.log('Componentes cargados correctamente');
+                await cargarRevista();
+                
+            } catch (error) {
+                console.error('Error cargando componentes:', error);
+                document.body.insertAdjacentHTML('afterbegin', 
+                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer.</div>'
+                );
+                await cargarRevista();
+            }
+        })();
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para autores - BT_Magazine</title>
+    
+    <!-- Metaetiquetas para SEO -->
+
+    <meta name="description" content="Guías de envio para autores.">
+    <meta property="og:title" content="Archivo de revista de Ingeniería en Biotecnología de UPSIN">
+    <meta property="og:description" content="Guías de envio para autores.">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Encabezado con navegación -->
+
+    <main-header></main-header>
+
+    
+    
+    <main>
+
+        <!-- Sección de inicio con presentación -->
+
+        <section id="inicio" class="hero" style="background-image: url(website_resources/images/envios.jpg);">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h2 class="hero__title">Guías de envío</h2>
+                    <p class="hero__subtitle">Guías para el envío de manuscritos a la revista.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="envios" class="section section-light">
+            <div class="container">
+                <div class="grid grid--enviar">
+                    <!-- Columna principal (3/4) -->
+                    <div class="enviar__main">
+                        <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                            <h2 class="section-header__title" style="font-size: 1.8rem;">
+                                <i class="fas fa-file-alt"></i> Pautas de envío
+                            </h2>
+                            <p class="section-header__subtitle" style="text-align: left; margin: 0;">
+                                Sigue estas indicaciones para preparar y enviar tu artículo correctamente.
+                            </p>
+                        </div>
+
+                        <!-- Formato de envío -->
+                        <div class="enviar__section">
+                            <h3 class="enviar__section-title">
+                                <i class="fas fa-edit"></i> Formato de envío
+                            </h3>
+                            
+                            <div class="enviar__subsection">
+                                <h4 class="enviar__subsection-title">Configuración del documento</h4>
+                                <ul class="enviar__list">
+                                    <li>La hoja debe ser tamaño carta (21.6 × 27.9 cm)</li>
+                                    <li>Márgenes de 2.5 cm en todos los bordes</li>
+                                    <li>Esta configuración ya está aplicada por defecto en Google Docs y Word</li>
+                                </ul>
+                            </div>
+
+                            <div class="enviar__subsection">
+                                <h4 class="enviar__subsection-title">Tipografía</h4>
+                                <p>Las tipografías permitidas para el envío son:</p>
+                                <ul class="enviar__list">
+                                    <li><strong>Times New Roman</strong></li>
+                                    <li><strong>Arial</strong></li>
+                                </ul>
+                                <ul class="enviar__list">
+                                    <li>Tamaño de fuente: <strong>12pt</strong></li>
+                                    <li>Interlineado: <strong>1.5</strong></li>
+                                </ul>
+                            </div>
+
+                            <div class="enviar__subsection">
+                                <h4 class="enviar__subsection-title">Encabezados</h4>
+                                <p style="color: var(--color-gray-dark); font-style: italic;">
+                                    <i class="fas fa-clock"></i> Pendiente de definir
+                                </p>
+                            </div>
+
+                            <div class="enviar__subsection">
+                                <h4 class="enviar__subsection-title">Descripción de tablas y figuras</h4>
+                                <p style="color: var(--color-gray-dark); font-style: italic;">
+                                    <i class="fas fa-clock"></i> Pendiente de definir
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Secciones del artículo -->
+                        <div class="enviar__section">
+                            <h3 class="enviar__section-title">
+                                <i class="fas fa-layer-group"></i> Secciones del artículo
+                            </h3>
+                            
+                            <ul class="enviar__list enviar__list--sections">
+                                <li><strong>Título</strong></li>
+                                <li><strong>Autores:</strong> Nombres completos y afiliación institucional</li>
+                                <li><strong>Resumen:</strong> Máximo 250 palabras</li>
+                                <li><strong>Palabras clave:</strong> De 3 a 5 palabras clave</li>
+                                <li><strong>Introducción</strong></li>
+                                <li><strong>Materiales y métodos</strong></li>
+                                <li><strong>Resultados</strong></li>
+                                <li><strong>Discusión</strong></li>
+                                <li><strong>Conclusiones</strong></li>
+                                <li><strong>Bibliografía:</strong> Formato APA (7ma edición)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Botón de envío -->
+                        <div style="margin-top: 2rem; text-align: center;">
+                            <a href="#" class="btn btn--primary" style="padding: 1rem 3rem; font-size: 1rem;">
+                                <i class="fas fa-paper-plane"></i> Enviar artículo
+                            </a>
+                            <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--color-text-light);">
+                                ¿Tienes dudas? Contacta al <a href="mailto:revista@ejemplo.com">comité editorial</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Columna lateral (1/4) -->
+                    <aside class="enviar__sidebar">
+                        <div class="enviar__sidebar-card">
+                            <h3 class="enviar__sidebar-title">
+                                <i class="fas fa-info-circle"></i> Información general
+                            </h3>
+                            
+                            <div class="enviar__sidebar-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Frecuencia</strong>
+                                    <p>Publicación semestral</p>
+                                </div>
+                            </div>
+
+                            <div class="enviar__sidebar-item">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <strong>Idiomas</strong>
+                                    <p>Español e Inglés</p>
+                                </div>
+                            </div>
+
+                            <div class="enviar__sidebar-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <strong>Revisión</strong>
+                                    <p>Pares académicos</p>
+                                </div>
+                            </div>
+
+                            <div class="enviar__sidebar-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Plazos</strong>
+                                    <p>Consultar convocatoria</p>
+                                </div>
+                            </div>
+
+                            <div class="enviar__sidebar-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Contacto</strong>
+                                    <p><a href="mailto:revista@ejemplo.com" style="color: var(--color-primary);">revista@ejemplo.com</a></p>
+                                </div>
+                            </div>
+
+                            <hr style="border: none; border-top: 1px solid var(--color-gray); margin: 1rem 0;">
+
+                            <div class="enviar__sidebar-download">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <strong>Plantilla descargable</strong>
+                                    <p style="font-size: 0.85rem;">
+                                        <a href="#" style="color: var(--color-primary);">
+                                            <i class="fas fa-download"></i> Descargar plantilla
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main-footer></main-footer>
+
+    <script>
+        // Cargar componentes
+        (async function loadComponents() {
+            try {
+                const response = await fetch('componentes.html');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar componentes.html`);
+                
+                const html = await response.text();
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                
+                const templates = temp.querySelectorAll('template');
+                templates.forEach(template => {
+                    document.body.appendChild(template.cloneNode(true));
+                });
+                
+                const scripts = temp.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+                
+                console.log('Componentes cargados correctamente');
+                
+            } catch (error) {
+                console.error('Error cargando componentes:', error);
+                document.body.insertAdjacentHTML('afterbegin', 
+                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer.</div>'
+                );
+            }
+        })();
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licencia - BT_Magazine</title>
+    
+    <!-- Metaetiquetas para SEO -->
+    <meta name="description" content="Información sobre la licencia CC BY-SA 4.0 del material de estudio.">
+    <meta property="og:title" content="Licencia - BT_Magazine">
+    <meta property="og:description" content="Material de estudio colaborativo bajo licencia Creative Commons">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Encabezado con navegación -->
+
+    <main-header></main-header>
+
+    <main>
+        
+        <!-- Sección de inicio con presentación -->
+        
+        <section id="inicio" class="hero" style="background-image: url(website_resources/images/licencia_back.jpg);">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h2 class="hero__title">Licencia</h2>
+                    <p class="hero__subtitle">Conoce sobre las condiciones de uso y distribución del material recopilado en este repositorio</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de licencia -->
+        <section id="licencia" class="section section-gray">
+            <div class="container">
+                <div class="card card--licencia">
+                    <div style="align-self: center; color: var(--color-primary);">
+                        <i class="fab fa-creative-commons fa-3x"></i>
+                        <i class="fab fa-creative-commons-by fa-3x"></i>
+                        <i class="fab fa-creative-commons-sa fa-3x"></i>
+                    </div>
+                    
+                    <div style="align-self: center;">
+                        <h2 class="section-header__title">⚖️ Licencia CC BY-SA 4.0</h2>
+                    </div>
+                    
+                    <div>
+                        <p>Con objeto de mantener la información de estos resúmenes libre y abierta para todo público, este trabajo está bajo una <strong>licencia CC BY-SA 4.0</strong>.</p>
+                        
+                        <p><strong>Eres libre de:</strong></p>
+                        
+                        <ul class="list--bullet list--bullet-arrow">
+                            <li><i class="fas fa-check"></i> <strong>Compartir:</strong> Puedes copiar y redistribuir el material en cualquier medio o formato.</li>
+                            <li><i class="fas fa-check"></i> <strong>Adaptar:</strong> Puedes remezclar y transformar el material de origen, así como construir a partir de este, todo con cualquier propósito, incluso comercial.</li>
+                        </ul>
+                        
+                        <p><strong>Bajo las siguientes condiciones:</strong></p>
+
+                        <ul class="list--bullet list--bullet-arrow">
+                            <li><i class="fas fa-asterisk"></i> <strong>Atribución:</strong> Debes reconocer la autoría de forma adecuada.</li>
+                            <li><i class="fas fa-asterisk"></i> <strong>Compartir Igual:</strong> Si remezclas, transformas o creas a partir del material, debes distribuir tu contribución bajo la misma licencia.</li>
+                        </ul>
+                        
+                        <p style="margin-top: 2rem;">Más información sobre la licencia CC BY-SA 4.0 en <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank">Creative Commons</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+
+    <main-footer></main-footer>
+
+    <script>
+        // Cargar y definir componentes ANTES de que se rendericen
+        (async function loadComponents() {
+            try {
+                const response = await fetch('componentes.html');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar componentes.html`);
+                
+                const html = await response.text();
+                
+                // Crear un contenedor temporal para extraer templates y script
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                
+                // Agregar los templates al body
+                const templates = temp.querySelectorAll('template');
+                templates.forEach(template => {
+                    document.body.appendChild(template.cloneNode(true));
+                });
+                
+                // Ejecutar el script que define los custom elements
+                const scripts = temp.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+                
+                console.log('Componentes cargados correctamente');
+            } catch (error) {
+                console.error('Error cargando componentes:', error);
+                // Fallback visual para desarrollo
+                document.body.insertAdjacentHTML('afterbegin', 
+                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer. Verifica que components.html existe.</div>'
+                );
+            }
+        })();
+    </script>
+
+</body>
+</html>{
+    "numeros": [
+        {
+            "numero": 0,
+            "fecha": "Agosto 2026",
+            "portada": "Revista/Números/No_0/Portada.jpg",
+            "articulos": [
+                "Uso de hojas de árbol para la creación de macetas biodegradables",
+                "Valorización de la col y los residuos de café en bebidas fermentadas probióticas de origen vegetal",
+                "Potencial terapéutico del uso de adaptógenos en el manejo del estrés y la ansiedad"
+            ],
+            "archivoPDF": "Revista/Números/No_0/No_0.pdf",
+            "archivoHTML": "Revista/Números/No_0/No_0.html"
+        },
+        {
+            "numero": 1,
+            "fecha": "Mayo 2027",
+            "portada": "Revista/Números/No_1/Portada.jpg",
+            "articulos": [
+                "Entrevista: El futuro de la biotecnología en México",
+                "Investigación: Nuevas técnicas de edición genética",
+                "Opinión: Ética en la investigación biomédica",
+                "Actualidad: Avances en terapia génica"
+            ],
+            "archivoPDF": "Revista/Números/No_1/No_1.pdf",
+            "archivoHTML": "Revista/Números/No_1/No_1.html"
+        },
+        {
+            "numero": 2,
+            "fecha": "Agosto 2027",
+            "portada": "Revista/Números/No_2/Portada.jpg",
+            "articulos": [
+                "Biotecnología agrícola: Alimentos del futuro",
+                "Perfil: Investigadora del mes",
+                "Tecnología: Nuevos dispositivos de laboratorio",
+                "Sostenibilidad: Bioplásticos y economía circular"
+            ],
+            "archivoPDF": "Revista/Números/No_2/No_2.pdf",
+            "archivoHTML": "Revista/Números/No_2/No_2.html"
+        }
+    ]
+}/* ===== VARIABLES GLOBALES ===== */
+:root {
+    --color-primary: #093C71;
+    --color-primary-light: #1066C1;
+    --color-secondary: #00A0E0;
+    --color-accent: #F5E650;
+    --color-background: #f9fbf9;
+    --color-text: #1a2e1a;
+    --color-text-light: #3c596a;
+    --color-white: #ffffff;
+    --color-gray: #eef2ee;
+    --color-gray-dark: #6c7a6c;
+    
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 15px 25px rgba(0, 0, 0, 0.1);
+    
+    --border-radius: 12px;
+    --spacing-section: 5rem;
+    --spacing-section-mobile: 3rem;
+    
+    --container-max-width: 1200px;
+    --container-padding: 1rem;
+}
+
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+    font-family: Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* ===== UTILIDADES ===== */
+.container {
+    width: 90%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.section { padding: var(--spacing-section) 0; }
+.section-light { background-color: var(--color-white); }
+.section-gray { background-color: var(--color-gray); }
+.section-dark { background-color: var(--color-secondary); color: var(--color-white); }
+.section-primary { background-color: var(--color-primary); color: var(--color-white); }
+
+/* ===== TEXTOS ===== */
+.text--sub {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+}
+
+.section-dark .text--sub,
+.section-primary .text--sub {
+    color: var(--color-gray);
+}
+
+/* ===== BOTONES ===== */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 0.85rem;
+    width: auto;
+    min-width: 120px;
+}
+
+.btn--small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+.btn--full { width: 100%; }
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn--secondary {
+    background-color: transparent;
+    color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+}
+
+.btn--secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn--outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--accent {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.btn--accent:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-group--center { justify-content: center; }
+
+/* ===== BOX (contenedores con sombra) ===== */
+.box {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.box--padding { padding: 2rem; }
+.box--border { border: 1px solid var(--color-gray); }
+
+/* ===== MEDIA (imágenes) ===== */
+.media {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    align-self: center;
+}
+
+.media--cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media--5-3 { aspect-ratio: 5/3; }
+.media--16-9 { aspect-ratio: 16/9; }
+
+/* ===== LISTAS CON VIÑETAS ===== */
+.list--bullet {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+}
+
+.list--bullet li {
+    padding: 0.3rem 0 0.3rem 1.8rem;
+    position: relative;
+    color: var(--color-text-light);
+}
+
+.list--bullet li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.list--bullet-arrow li::before { content: '▸'; }
+.list--bullet-doc li::before { content: '📄'; }
+
+.list--bullet-bordered li {
+    padding: 0.4rem 0 0.4rem 1.8rem;
+    border-bottom: 1px solid var(--color-gray);
+}
+
+.list--bullet-bordered li:last-child { border-bottom: none; }
+
+/* ===== INLINE ITEMS (icono + texto) ===== */
+.inline-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.inline-item i {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    width: 1.5rem;
+    margin-top: 0.1rem;
+}
+
+.inline-item strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.inline-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+/* ===== GRIDS ===== */
+.grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid--2cols { grid-template-columns: repeat(2, 1fr); }
+.grid--center { place-items: center; }
+
+.grid--auto-fit {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.grid--enviar {
+    grid-template-columns: 3fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    position: static;
+    padding: 0.5rem 0;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo__text {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ===== NAVEGACIÓN ===== */
+.nav__list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav__link {
+    color: var(--color-text);
+    font-weight: 500;
+    position: relative;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transition: width 0.3s ease;
+}
+
+.nav__link:hover::after { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+    padding: 4rem 0;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: var(--color-white);
+}
+
+.hero__container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero__content { max-width: 600px; }
+
+.hero__title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+/* ===== TARJETAS ===== */
+.card {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-gray);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: start;
+    height: auto;
+    min-height: 200px;
+}
+
+.card:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-light);
+}
+
+.card--placeholder {
+    background-color: var(--color-gray);
+    border: 2px dashed var(--color-gray-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0.7;
+}
+
+.card__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card__number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+}
+
+.card__date {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+}
+
+.card__footer {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.card__footer--center { justify-content: center; }
+
+/* ===== PÁGINA DE ENVÍOS ===== */
+.enviar__main {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.enviar__section {
+    margin-bottom: 2.5rem;
+}
+
+.enviar__section:last-child { margin-bottom: 0; }
+
+.enviar__section-title {
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-gray);
+}
+
+.enviar__section-title i { margin-right: 0.5rem; }
+
+.enviar__subsection {
+    margin-bottom: 1.5rem;
+}
+
+.enviar__subsection:last-child { margin-bottom: 0; }
+
+.enviar__subsection-title {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Barra lateral */
+.enviar__sidebar {
+    position: sticky;
+    top: 2rem;
+}
+
+.enviar__sidebar-card {
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-gray);
+}
+
+.enviar__sidebar-title {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-gray);
+}
+
+.enviar__sidebar-title i { margin-right: 0.5rem; }
+
+.enviar__sidebar-item {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+}
+
+.enviar__sidebar-item i {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    width: 1.5rem;
+    margin-top: 0.1rem;
+}
+
+.enviar__sidebar-item strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.enviar__sidebar-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.enviar__sidebar-download {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: var(--color-gray);
+    border-radius: var(--border-radius);
+}
+
+.enviar__sidebar-download i {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+.enviar__sidebar-download strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.enviar__sidebar-download p { margin: 0; }
+
+/* ===== SECTION HEADER (títulos) ===== */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header__title {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.section-dark .section-header__title,
+.section-primary .section-header__title {
+    color: var(--color-white);
+}
+
+.section-header .text--sub {
+    margin: 0 auto;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding: 0.5rem 0;
+}
+
+.footer__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer__info p {
+    font-size: small;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer__link {
+    color: var(--color-accent);
+}
+
+.footer__link:hover { text-decoration: underline; }
+
+.footer__license img {
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.footer__license img:hover { opacity: 1; }
+
+/* ===== CORRECCIONES ===== */
+
+/* Para que las imágenes en index funcionen */
+.media {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    align-self: center;
+}
+
+.media--cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media--5-3 { aspect-ratio: 5/3; }
+.media--16-9 { aspect-ratio: 16/9; }
+
+/* Para licencia - mantener compatibilidad */
+.license-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.license-list {
+    list-style: none;
+}
+
+.license-list__item {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.license-list__item i {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+}
+
+.card--licencia {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .grid--enviar {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .enviar__sidebar {
+        position: static;
+    }
+    
+    .enviar__sidebar-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .enviar__sidebar-title {
+        grid-column: 1 / -1;
+    }
+    
+    .enviar__sidebar-item {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: var(--spacing-section-mobile) 0;
+    }
+    
+    .grid--2cols {
+        grid-template-columns: 1fr;
+    }
+    
+    .header__container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+    
+    .nav__list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .hero__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero__content {
+        margin: 0 auto;
+    }
+    
+    .btn-group {
+        justify-content: center;
+    }
+    
+    .footer__container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .enviar__main {
+        padding: 1.5rem;
+    }
+    
+    .enviar__sidebar-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .card__footer {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .hero__title { font-size: 2rem; }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
