@@ -2,16 +2,14 @@
 \ProvidesClass{BTMag}
 \LoadClass[a4paper,12pt,openany]{book}
 
+% ---------------------------------------------------------------------------------------- %
 
+\patchcmd{\@makechapterhead}{\normalfont}{\normalfont\sffamily}{}{}    
 
 \RequirePackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \RequirePackage{fontspec}
     \setmainfont{Crimson}
     \setsansfont{Red Hat Display}
-
-\RequirePackage{etoolbox}
-    \appto\TPTnoteSettings{\scriptsize}
-    \patchcmd{\@makechapterhead}{\normalfont}{\normalfont\sffamily}{}{}
     
 \RequirePackage[
     top=2.25cm,
@@ -23,24 +21,29 @@
     columnsep=0.65cm
 ]{geometry}
 
+\RequirePackage{multicol}
+
 \RequirePackage{setspace}
     \setlength{\parindent}{0pt}
     \setstretch{1.15}
 
+\RequirePackage{simplelatex}
+
+
 \RequirePackage{titlesec}
     \setcounter{secnumdepth}{3}
     \renewcommand{\thesection}{\arabic{section}}
+    \titleformat{\chapter}{\sffamily\bfseries\Huge\MakeUppercase}{}{0em}{}[\rule{\linewidth}{0.5pt}\vspace*{-1em}]
     \titleformat{\section}{\sffamily\bfseries\large\MakeUppercase}{\thesection}{0.5em}{}
     \titleformat{\subsection}{\sffamily\bfseries}{\thesubsection.}{0.5em}{}
     \titleformat{\subsubsection}{\sffamily\itshape\small}{\thesubsubsection}{0.5em}{}  
-  
-\RequirePackage{enumitem}
-    \setlist[itemize]{itemsep=2pt, topsep=4pt, parsep=2pt, partopsep=4pt}
-    \setlist[enumerate]{itemsep=2pt, topsep=4pt, parsep=2pt, partopsep=4pt}
-
-\RequirePackage[bottom, multiple]{footmisc}
 
 \RequirePackage{fancyhdr}
+    \fancypagestyle{plain}{
+        \fancyhf{}
+        \renewcommand{\headrulewidth}{0pt}
+        \fancyfoot[LE,RO]{\thepage}
+        }
     \pagestyle{fancy}
         \fancyhf{} 
         \fancyhead[LE]{\sffamily\selectfont Manual de proyecto}
@@ -48,46 +51,30 @@
         \fancyfoot[LE]{\thepage}
         \fancyfoot[RO]{\thepage}
 
-\RequirePackage{multicol}
 
-\RequirePackage{graphicx}
-\RequirePackage{float}
-\RequirePackage{caption}
-\RequirePackage{subcaption}
-\RequirePackage{array}
-\RequirePackage{multirow}
-\RequirePackage[para]{threeparttable}
-    \captionsetup[table]{
-        singlelinecheck=false,
-        justification=raggedright,
-        font=scriptsize,
-        labelfont={sf,bf,color=Primario},
-        skip=2pt
-    }
-    \captionsetup[figure]{
-        skip=5pt,
-        singlelinecheck=false,
-        justification=raggedright,
-        font=scriptsize,
-        labelfont={sf,bf,color=Primario}
-    }
-    \captionsetup[subfigure]{
-        skip=5pt,
-        singlelinecheck=false,
-        justification=raggedright,
-        font=scriptsize,
-        labelfont={sf,bf,color=Primario}
-    }
+\setlist[itemize]{itemsep=2pt, topsep=4pt, parsep=2pt, partopsep=4pt}
+\setlist[enumerate]{itemsep=2pt, topsep=4pt, parsep=2pt, partopsep=4pt}
 
-\RequirePackage{amsmath}
+\captionsetup[table]{singlelinecheck=false,justification=raggedright,font=scriptsize,labelfont={sf,bf,color=Primario},skip=2pt}
+\captionsetup[figure]{skip=5pt,singlelinecheck=false,justification=raggedright,font=scriptsize,labelfont={sf,bf,color=Primario}}
+\captionsetup[subfigure]{skip=5pt,singlelinecheck=false,justification=raggedright,font=scriptsize,labelfont={sf,bf,color=Primario}}
+
+
 \RequirePackage{tikz}
 \RequirePackage{tcolorbox}
-\RequirePackage[table]{xcolor}
-    \definecolor{Grey}{RGB}{242,242,242}
-    \definecolor{White}{RGB}{255,255,255}
+
+\RequirePackage{chapterbib}
+\RequirePackage[square]{natbib}
+    \bibliographystyle{apalike-ejor}
+    
+\RequirePackage[colorlinks=true, linkcolor=Secundario, citecolor=Secundario, urlcolor=Primario, hyperfootnotes=false]{hyperref}
+
+% --------------------------------------------------------------------------------------------------- %
+
+\definecolor{Grey}{RGB}{242,242,242}
+\definecolor{White}{RGB}{255,255,255}
 
 \newcommand{\SetProyecto}[1]{\def\Proyecto{#1}
-    
     \ifstrequal{#1}{Club Ambiental}
         {
         \definecolor{Primario}{RGB}{16,64,27}
@@ -104,16 +91,6 @@
     }
 }
 \newcommand{\Proyecto}{}
-
-\RequirePackage[colorlinks=true, linkcolor=Secundario, citecolor=Secundario, urlcolor=Primario, hyperfootnotes=false]{hyperref}
-
-\RequirePackage{chapterbib}
-\RequirePackage[sectionbib,square]{natbib}
-    \bibliographystyle{apalike-ejor}
-
-\RequirePackage{lipsum}
-
-% --------------------------------------------------------------------------------------------------- %
 
 \newcommand{\Portada}{
     \begin{tikzpicture}[remember picture, overlay]

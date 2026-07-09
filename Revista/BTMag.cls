@@ -105,7 +105,6 @@
 
 % --------------------------------------------------------------------------------------------------- %
 
-\newcommand{\SetVol}[1]{\def\Vol{#1}}
 \newcommand{\SetNum}[1]{\def\Numero{#1}}
 \newcommand{\SetPublDate}[1]{\def\PublDate{#1}}
 \newcommand{\SetTituloActual}[1]{
@@ -113,7 +112,6 @@
     \def\TituloActual{#1}
 }
 
-\newcommand{\Vol}{}
 \newcommand{\Numero}{}
 \newcommand{\PublDate}{}
 \newcommand{\TituloActual}{}
@@ -207,24 +205,24 @@
     
     \ifstrequal{#1}{REVIEW}
         {
-        \def\miColor{DarkBlue}
-        \def\miLongitud{5.65em}
+        \def\TitleColor{DarkBlue}
+        \def\TitleRuleWidth{5.65em}
         }
     {\ifstrequal{#1}{ARTÍCULO DE INVESTIGACIÓN}
         {
-        \def\miColor{Blue}
-        \def\miLongitud{21.75em}
+        \def\TitleColor{Blue}
+        \def\TitleRuleWidth{21.75em}
         }
     {\ifstrequal{#1}{ESPECIAL}{
-        \def\miColor{Gold}
-        \def\miLongitud{7em}
+        \def\TitleColor{Gold}
+        \def\TitleRuleWidth{7em}
         }
-        {\def\miColor{DarkBlue} \def\miLongitud{0.325\textwidth} }}}
+        {\def\TitleColor{DarkBlue} \def\TitleRuleWidth{0.325\textwidth} }}}
     
     \vspace*{-5em}
-    {\sffamily\Large\textbf {\color{\miColor}{#1}} \par}
+    {\sffamily\Large\textbf {\color{\TitleColor}{#1}} \par}
     \vspace*{-0.5em}
-    {\color{\miColor}{\rule{\miLongitud}{1.25pt}} \par}
+    {\color{\TitleColor}{\rule{\TitleRuleWidth}{1.25pt}} \par}
     
     \vspace*{2.5em}
     
@@ -260,3 +258,5 @@
 \newcommand{\tmultiheader}[1]{
     \sffamily\bfseries\centering\textcolor{DarkBlue}{#1}
 }
+
+\newcommand{\spr}[1]{\textsuperscript{#1}}

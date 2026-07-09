@@ -1,21 +1,28 @@
+% USO: \SetTituloActual{Titulo corto del artículo}
+\SetTituloActual{}
 
+% USO: \Inicio{Tipo de artículo (en mayúsculas)}{Título del artículo}}{Autores}
+%% Tipos de artículo:
+   % ARTÍCULO DE INVESTIGACIÓN
+   % REVIEW
+   % ESPECIAL
+   
 \Inicio{}{}{}
 
+% USO: \Resumen{Texto del resumen}{Palabras clave}
 \Resumen{}{}
 
-
-    \begin{multicols}{2}
+    \begin{multicols}{2} % Establece el formato de 2 columnas
     
-
+% A continuación se pega el texto de los alumnos en las secciones correspondientes
 \section{Introducción}
 \section{Materiales y métodos}
 \section{Resultados}
 \section{Discusión}
 \section{Conclusión}
 
-
-% ------------------------------------------------------ %
-
+% Inserta la bibliografía del artículo con estilo APA7
+% La X se cambia por el número de artículo correspondiente
 \bibliographystyle{apalike-ejor}
 \bibliography{art_0X/bib}
 
