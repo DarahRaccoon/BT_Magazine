@@ -4,39 +4,105 @@
             "numero": 0,
             "fecha": "Agosto 2026",
             "portada": "Revista/Números/No_0/Portada.jpg",
-            "articulos": [
-                "Uso de hojas de árbol para la creación de macetas biodegradables",
-                "Valorización de la col y los residuos de café en bebidas fermentadas probióticas de origen vegetal",
-                "Potencial terapéutico del uso de adaptógenos en el manejo del estrés y la ansiedad"
-            ],
             "archivoPDF": "Revista/Números/No_0/No_0.pdf",
-            "archivoHTML": "Revista/Números/No_0/No_0.html"
+            "archivoHTML": "Revista/Números/No_0/No_0.html",
+            "articulos": [
+                {
+                    "titulo": "Uso de hojas de árbol para la creación de macetas biodegradables",
+                    "autores": ["Zamora Perez Lesly María", "Cota Velarde Xochitl Noemí", "Gonzalez Sandoval Blanca Nelly"],
+                    "palabras_clave": ["Hojas secas", "macetas biodegradables", "sustentabilidad", "residuos orgánicos", "reducción de plásticos"],
+                    "tipo": "ARTÍCULO DE INVESTIGACIÓN",
+                    "archivoPDF": "Revista/Números/No_0/art_01/Main.pdf"
+                },
+                {
+                    "titulo": "Valorización de la col y los residuos de café en bebidas fermentadas probióticas de origen vegetal",
+                    "autores": ["Gael Zamudio Sánchez", "Patricia Rebeca Morales Juárez", "Ruben Osvaldo Torres Pineda", "Diego Alejandro Ortega Peraza"],
+                    "palabras_clave": ["Col", "Residuos de café", "Lactobacillus plantarum", "fermentación"],
+                    "tipo": "REVIEW",
+                    "archivoPDF": "Revista/Números/No_0/art_02/Main.pdf"
+                },
+                {
+                    "titulo": "Potencial terapéutico del uso de adaptógenos en el manejo del estrés y la ansiedad",
+                    "autores": ["Jesús Omar Hampl Chavira", "Fernando De La Peña Coutiño", "Dioselin Ivanna Méndez Toledo", "David Ernesto Vazquez Bernal", "Alejandro Sánchez Gaxiola"],
+                    "palabras_clave": ["adaptógenos", "estrés laboral", "ansiedad", "cortisol", "Escala de Estrés Percibido", "meta-análisis"],
+                    "tipo": "REVIEW",
+                    "archivoPDF": "Revista/Números/No_0/art_03/Main.pdf"
+                }
+            ]
         },
         {
             "numero": 1,
             "fecha": "Mayo 2027",
             "portada": "Revista/Números/No_1/Portada.jpg",
-            "articulos": [
-                "Entrevista: El futuro de la biotecnología en México",
-                "Investigación: Nuevas técnicas de edición genética",
-                "Opinión: Ética en la investigación biomédica",
-                "Actualidad: Avances en terapia génica"
-            ],
             "archivoPDF": "Revista/Números/No_1/No_1.pdf",
-            "archivoHTML": "Revista/Números/No_1/No_1.html"
+            "archivoHTML": "Revista/Números/No_1/No_1.html",
+            "articulos": [
+                {
+                    "titulo": "Entrevista: El futuro de la biotecnología en México",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["biotecnología", "México", "entrevista"],
+                    "tipo": "ESPECIAL",
+                    "archivoPDF": "Revista/Números/No_1/art_01.pdf"
+                },
+                {
+                    "titulo": "Investigación: Nuevas técnicas de edición genética",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["edición genética", "CRISPR", "investigación"],
+                    "tipo": "ARTÍCULO DE INVESTIGACIÓN",
+                    "archivoPDF": "Revista/Números/No_1/art_02.pdf"
+                },
+                {
+                    "titulo": "Opinión: Ética en la investigación biomédica",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["ética", "biomedicina", "opinión"],
+                    "tipo": "ESPECIAL",
+                    "archivoPDF": "Revista/Números/No_1/art_03.pdf"
+                },
+                {
+                    "titulo": "Actualidad: Avances en terapia génica",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["terapia génica", "actualidad", "avances"],
+                    "tipo": "REVIEW",
+                    "archivoPDF": "Revista/Números/No_1/art_04.pdf"
+                }
+            ]
         },
         {
             "numero": 2,
             "fecha": "Agosto 2027",
             "portada": "Revista/Números/No_2/Portada.jpg",
-            "articulos": [
-                "Biotecnología agrícola: Alimentos del futuro",
-                "Perfil: Investigadora del mes",
-                "Tecnología: Nuevos dispositivos de laboratorio",
-                "Sostenibilidad: Bioplásticos y economía circular"
-            ],
             "archivoPDF": "Revista/Números/No_2/No_2.pdf",
-            "archivoHTML": "Revista/Números/No_2/No_2.html"
+            "archivoHTML": "Revista/Números/No_2/No_2.html",
+            "articulos": [
+                {
+                    "titulo": "Biotecnología agrícola: Alimentos del futuro",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["biotecnología agrícola", "alimentos", "futuro"],
+                    "tipo": "REVIEW",
+                    "archivoPDF": "Revista/Números/No_2/art_01.pdf"
+                },
+                {
+                    "titulo": "Perfil: Investigadora del mes",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["perfil", "investigadora", "entrevista"],
+                    "tipo": "ESPECIAL",
+                    "archivoPDF": "Revista/Números/No_2/art_02.pdf"
+                },
+                {
+                    "titulo": "Tecnología: Nuevos dispositivos de laboratorio",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["tecnología", "laboratorio", "dispositivos"],
+                    "tipo": "ARTÍCULO DE INVESTIGACIÓN",
+                    "archivoPDF": "Revista/Números/No_2/art_03.pdf"
+                },
+                {
+                    "titulo": "Sostenibilidad: Bioplásticos y economía circular",
+                    "autores": ["Nombre del Autor"],
+                    "palabras_clave": ["sostenibilidad", "bioplásticos", "economía circular"],
+                    "tipo": "REVIEW",
+                    "archivoPDF": "Revista/Números/No_2/art_04.pdf"
+                }
+            ]
         }
     ]
 }

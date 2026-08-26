@@ -1,3 +1,13 @@
+\ifx\ISMAIN\undefined
+    \documentclass{BTMag}
+    \SetNum{0}
+    \SetPublDate{Junio 2026}
+    \begin{document}
+    \def\FilesRoute{.}
+\else
+    \def\FilesRoute{art_03/}
+\fi
+
 
 \SetTituloActual{Adaptógenos contra el estrés y ansiedad}
 
@@ -53,7 +63,7 @@ La presente investigación se desarrolló bajo un enfoque cuantitativo de tipo d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{art_03/Images/Diagrama_Metodología}
+    \includegraphics[width=\linewidth]{\FilesRoute/Images/Diagrama_Metodología}
     \textcolor{DarkBlue}{\rule{\linewidth}{0.2pt}}
     \caption[Diagrama metodológico]{Metodología de revisión bibliográfica}
     \label{fig:Diagrama_Metodología}
@@ -87,7 +97,7 @@ El meta-análisis sobre el efecto de los adaptógenos sobre el estrés percibido
 
 \end{multicols}
 
-    \input{art_03/tab:matriz_comparativa_ensayos_clínicos}
+    \input{\FilesRoute/tab:matriz_comparativa_ensayos_clínicos}
 
 \begin{multicols}{2}
 
@@ -97,11 +107,11 @@ En el caso del meta-análisis del efecto de los adaptógenos sobre el cortisol e
 
 Así mismo, la metarregresión mostró una correlación significativa entre las covariables analizadas (días de duración del ensayo y dosis administradas) y la reducción de cortisol en suero sanguíneo. Específicamente, la duración del ensayo mostró una relación directa con la reducción de cortisol, mientras que la dosis administrada mostró una relación inversa, pues la reducción en los niveles de cortisol es menor al aumentar la dosis (\autoref{tab:covariables_cortisol}).
 
-    \input{art_03/tab:meta_análisis_PSS}
-    \input{art_03/tab:covariables_PSS}
+    \input{\FilesRoute/tab:meta_análisis_PSS}
+    \input{\FilesRoute/tab:covariables_PSS}
 
-    \input{art_03/tab:meta_análisis_cortisol}
-    \input{art_03/tab:covariables_cortisol}
+    \input{\FilesRoute/tab:meta_análisis_cortisol}
+    \input{\FilesRoute/tab:covariables_cortisol}
 
 \section{Discusión}
 
@@ -115,9 +125,12 @@ En el caso de los niveles de cortisol los resultados son más concluyentes, pues
 
 Si bien las sustancias adaptógenas reportan tener un impacto real y significativo en la prevención del estrés y de la ansiedad, los estudios que evalúan tales aspectos utilizan una baja variedad de organismos para el análisis, así como metodologías muy variables entre sí. Es necesario pues una estandarización de las metodologías así como una diversificación en los organismos a evaluar, esto para poder contar con una conocimiento más amplio y completo del potencial terapéutico de estos en el manejo de los padecimientos mentales mencionados.
 
-% ------------------------------------------------------\%
 
 \bibliographystyle{apalike-ejor}
-\bibliography{art_03/bib}
-
+\bibliography{\FilesRoute/Main}
 \end{multicols}
+
+
+\ifx\ISMAIN\undefined
+    \end{document}
+\fi

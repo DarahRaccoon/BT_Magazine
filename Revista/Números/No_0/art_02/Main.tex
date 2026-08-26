@@ -1,3 +1,13 @@
+\ifx\ISMAIN\undefined
+    \documentclass{BTMag}
+    \SetNum{0}
+    \SetPublDate{Junio 2026}
+    \begin{document}
+    \def\FilesRoute{.}
+\else
+    \def\FilesRoute{art_02/}
+\fi
+
 
 \SetTituloActual{Bebidas probióticas de col y café}
 
@@ -94,12 +104,11 @@ Combinar estos dos componentes podría favorecer el desarrollo de sistemas simbi
 Sin embargo, cabe mencionar que aún es necesario realizar más investigaciones experimentales para así evaluar ciertos aspectos, como la estandarización del proceso, estabilidad microbiológica, efectos a la salud humana, etcétera. Para así determinar con mayor precisión la viabilidad de este tipo de bebidas en el sector alimentario. 
 
 
-% ------------------------------------------------------ %
-
-    \bibliographystyle{apalike-ejor}
-    \bibliography{art_02/bib}
-
-% ------------------------------------------------------ %
-
-
+\bibliographystyle{apalike-ejor}
+\bibliography{\FilesRoute/Main}
 \end{multicols}
+
+
+\ifx\ISMAIN\undefined
+    \end{document}
+\fi

@@ -1,3 +1,13 @@
+\ifx\ISMAIN\undefined
+    \documentclass{BTMag}
+    \SetNum{0}
+    \SetPublDate{Junio 2026}
+    \begin{document}
+    \def\FilesRoute{.}
+\else
+    \def\FilesRoute{art_01/}
+\fi
+
 
 \SetTituloActual{Macetas biodegradables de hojas recicladas}
 
@@ -35,7 +45,7 @@ Los datos obtenidos fueron procesados mediante una prueba t de Student para mues
 
 Los resultados del experimento mostraron un mejor desempeño inicial de las plantas cultivadas en macetas biodegradables en comparación con las de plástico. La \autoref{tab:resultados_dos_grupos} presenta los valores obtenidos para cada variable medida.
 
-\input{art_01/tab:resultados_dos_grupos}
+\input{\FilesRoute/tab:resultados_dos_grupos}
 
 Como se observa, la altura promedio de las plantas fue mayor en las macetas biodegradables (2.77 cm) que en las de plástico (1.5 cm). Asimismo, el porcentaje de raíz seca fue menor en el grupo experimental (16.7\%) en comparación con el control (30\%). La tasa de germinación también fue superior en las macetas biodegradables (50\%) frente a las de plástico (33\%). No se observaron deformaciones radiculares en ninguno de los tratamientos.
 
@@ -59,11 +69,12 @@ Las macetas biodegradables elaboradas a partir de hojas secas representan una al
 
 Esta propuesta contribuye a la reducción de residuos orgánicos y plásticos, promoviendo prácticas sostenibles y el aprovechamiento de recursos naturales dentro de un enfoque de economía circular. Sin embargo, se recomienda realizar estudios con una mayor cantidad de macetas (n > 30 por grupo) para reforzar los resultados del análisis estadístico y poder establecer conclusiones más robustas sobre la efectividad de estas macetas en comparación con las de plástico.
 
-% ------------------------------------------------------ %
 
-    \bibliographystyle{apalike-ejor}
-    \bibliography{art_01/bib}
 
-% ------------------------------------------------------ %
-
+\bibliographystyle{apalike-ejor}
+\bibliography{\FilesRoute/Main}
 \end{multicols}
+
+\ifx\ISMAIN\undefined
+    \end{document}
+\fi
