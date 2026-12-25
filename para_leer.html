@@ -4,21 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Revista Estudiantil - BT_Magazine</title>
-    
+    <meta name="theme-color" content="#f9fbf9">
+
     <meta name="description" content="Revista estudiantil de Ingeniería en Biotecnología - Artículos, investigaciones y más.">
     <meta property="og:title" content="Revista Estudiantil - BT_Magazine">
     <meta property="og:description" content="Publicaciones académicas de la comunidad de biotecnología">
-    
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="website_resources/images/publicaciones.jpg" fetchpriority="high">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=20261225">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="components-loader.js?v=20261225"></script>
+    <script src="js/para-leer.js?v=20261225" defer></script>
 </head>
 <body>
 
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <main-header></main-header>
 
-    <main>
-        <section id="inicio" class="hero" style="background-image: url(website_resources/images/publicaciones.jpg);">
+    <main id="contenido" tabindex="-1">
+        <section id="inicio" class="hero">
+            <img class="hero__bg" src="website_resources/images/publicaciones.jpg" alt="" width="5800" height="1935" fetchpriority="high">
             <div class="container hero__container">
                 <div class="hero__content">
                     <h1 class="hero__title">Publicaciones</h1>
@@ -29,25 +39,32 @@
 
         <section id="numeros" class="section section-light">
             <div class="container">
-                <div class="section-header" style="margin-bottom: 1.5rem;">
-                    <h2 class="section-header__title" style="font-size: 1.5rem;"><i class="fa-solid fa-newspaper"></i> Números publicados</h2>
-                    <p class="section-header__subtitle" style="font-size: 0.9rem;">Descarga o visualiza cada número completo de nuestra revista estudiantil.</p>
+                <div class="section-header section-header--compact">
+                    <h2 class="section-header__title section-header__title--sm"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Números publicados</h2>
+                    <p class="section-header__subtitle section-header__subtitle--sm">Descarga o visualiza cada número completo de nuestra revista estudiantil.</p>
                 </div>
+
+                <noscript>
+                    <div class="empty-state">
+                        <p class="empty-state__text">El catálogo interactivo requiere JavaScript. Puedes <a href="Revista/Números/No_0/No_0.pdf" target="_blank" rel="noopener noreferrer">ver el Número 0 (PDF)</a>.</p>
+                    </div>
+                </noscript>
 
                 <div class="grid grid--enviar">
                     <aside class="buscador__sidebar">
                         <div class="buscador__sidebar-card">
                             <h3 class="buscador__sidebar-title">
-                                <i class="fas fa-search"></i> Buscar
+                                <i class="fas fa-search" aria-hidden="true"></i> Buscar
                             </h3>
-                            <input type="text" id="searchInput" class="buscador__input" 
-                                   placeholder="Título, autor o palabra clave...">
+                            <input type="search" id="searchInput" class="buscador__input"
+                                   placeholder="Título, autor o palabra clave..."
+                                   aria-label="Buscar publicaciones por título, autor o palabra clave">
                             <div class="buscador__info">
-                                <button id="clearSearch" class="buscador__clear">
-                                    <i class="fas fa-times"></i> Limpiar
+                                <button id="clearSearch" class="buscador__clear" type="button">
+                                    <i class="fas fa-times" aria-hidden="true"></i> Limpiar
                                 </button>
                             </div>
-                            <div class="buscador__stats" id="filterCount">
+                            <div class="buscador__stats" id="filterCount" aria-live="polite">
                                 Mostrando todos los artículos
                             </div>
                         </div>
@@ -55,8 +72,8 @@
 
                     <div>
                         <div id="cards-container">
-                            <div style="text-align: center;">
-                                <i class="fas fa-spinner fa-spin"></i> Cargando números...
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando números...
                             </div>
                         </div>
                     </div>
@@ -66,277 +83,6 @@
     </main>
 
     <main-footer></main-footer>
-
-    <script>
-        // ============================================================
-        // VARIABLES GLOBALES
-        // ============================================================
-        
-        let todosLosArticulos = [];
-        let articulosFiltrados = [];
-
-        // ============================================================
-        // FUNCIÓN PARA ESCAPAR HTML
-        // ============================================================
-        
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        // ============================================================
-        // FUNCIÓN PARA NORMALIZAR TEXTO (quitar tildes)
-        // ============================================================
-        
-        function normalizarTexto(text) {
-            return text
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
-        }
-
-        // ============================================================
-        // FUNCIÓN PARA OBTENER CLASE CSS DEL TIPO DE ARTÍCULO
-        // ============================================================
-        
-        function getTagClass(tipo) {
-            if (!tipo) return 'article-tag--default';
-            
-            const tipoLower = tipo.toLowerCase().trim();
-            if (tipoLower === 'review') return 'article-tag--review';
-            if (tipoLower === 'artículo de investigación' || tipoLower === 'articulo de investigacion') return 'article-tag--investigacion';
-            if (tipoLower === 'especial') return 'article-tag--especial';
-            
-            return 'article-tag--default';
-        }
-
-        // ============================================================
-        // FUNCIÓN PARA RENDERIZAR NÚMEROS Y ARTÍCULOS
-        // ============================================================
-        
-        function renderizarNumeros(numeros) {
-            const container = document.getElementById('cards-container');
-            
-            if (!numeros || numeros.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 1rem; color: var(--color-text-light);">
-                        <i class="fas fa-search" style="font-size: 1.5rem;"></i>
-                        <p style="font-size: 0.8rem;">No se encontraron números de la revista.</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            const sorted = [...numeros].sort((a, b) => b.numero - a.numero);
-            let cardsHTML = '';
-            
-            sorted.forEach(num => {
-                let articulosMostrar = num.articulos;
-                
-                if (articulosFiltrados.length > 0 && articulosFiltrados.length < todosLosArticulos.length) {
-                    const idsFiltrados = new Set(articulosFiltrados.map(a => a.titulo));
-                    articulosMostrar = num.articulos.filter(art => idsFiltrados.has(art.titulo));
-                }
-                
-                let articulosHTML = '';
-                articulosMostrar.forEach(art => {
-                    const tagClass = getTagClass(art.tipo);
-                    const tipoDisplay = art.tipo || 'Artículo';
-                    const autoresCompletos = art.autores && art.autores.length > 0 ? 
-                        art.autores.join(', ') : '';
-                    
-                    articulosHTML += `
-                        <li>
-                            <a href="${art.archivoPDF}" class="article-link" target="_blank">
-                                <span class="article-tag ${tagClass}">${escapeHtml(tipoDisplay)}</span>
-                                <span class="article-title">${escapeHtml(art.titulo)}</span>
-                                ${autoresCompletos ? `<span class="article-meta">${escapeHtml(autoresCompletos)}</span>` : ''}
-                            </a>
-                        </li>
-                    `;
-                });
-                
-                if (articulosHTML === '') {
-                    articulosHTML = `<li style="color: var(--color-text-light); font-style: italic; padding: 0.3rem; font-size: 0.8rem;">No hay artículos que coincidan con la búsqueda.</li>`;
-                }
-                
-                cardsHTML += `
-                    <article class="card">
-                        <div>
-                            <div class="media media--cover">
-                                ${num.portada ? 
-                                    `<img src="${num.portada}" alt="Portada Revista N° ${num.numero}" loading="lazy">` :
-                                    `<div class="card__preview-placeholder">
-                                        <i class="fas fa-book-open"></i>
-                                        <span>N° ${num.numero}</span>
-                                    </div>`
-                                }
-                            </div>
-
-                            <h2 class="card__number">No. ${num.numero}</h2>
-                            <div class="card__date">
-                                <i class="fas fa-calendar-alt"></i> ${escapeHtml(num.fecha)}
-                            </div>
-
-                            <div class="card__footer">
-                                <a href="${num.archivoPDF}" class="btn btn--primary btn--small" target="_blank">
-                                    <i class="fas fa-eye"></i> Ver número
-                                </a>
-                                <a href="${num.archivoPDF}" class="btn btn--secondary btn--small" target="_blank" download>
-                                    <i class="fas fa-download"></i> Descargar
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="card__content">
-                            <ul class="card__articles">
-                                ${articulosHTML}
-                            </ul>
-                        </div>
-                    </article>
-                `;
-            });
-            
-            container.innerHTML = cardsHTML;
-            
-            const countEl = document.getElementById('filterCount');
-            if (countEl) {
-                const total = todosLosArticulos.length;
-                const mostrados = articulosFiltrados.length;
-                countEl.textContent = mostrados === total ? 
-                    `Mostrando todos los artículos (${total})` : 
-                    `Mostrando ${mostrados} de ${total} artículos`;
-            }
-        }
-
-        // ============================================================
-        // FUNCIÓN PARA FILTRAR ARTÍCULOS
-        // ============================================================
-        
-        function filtrarArticulos(query) {
-            if (!query || query.trim() === '') {
-                articulosFiltrados = [...todosLosArticulos];
-            } else {
-                const q = normalizarTexto(query.trim());
-                articulosFiltrados = todosLosArticulos.filter(art => {
-                    const titulo = normalizarTexto(art.titulo);
-                    const autores = art.autores ? art.autores.map(a => normalizarTexto(a)).join(' ') : '';
-                    const keywords = art.palabras_clave ? art.palabras_clave.map(k => normalizarTexto(k)).join(' ') : '';
-                    return `${titulo} ${autores} ${keywords}`.includes(q);
-                });
-            }
-            
-            if (revistaData) {
-                renderizarNumeros(revistaData.numeros);
-            }
-        }
-
-        // ============================================================
-        // FUNCIÓN PARA CARGAR REVISTA DESDE JSON
-        // ============================================================
-        
-        let revistaData = null;
-        
-        async function cargarRevista() {
-            const container = document.getElementById('cards-container');
-            
-            try {
-                const response = await fetch('revista.json');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                
-                revistaData = await response.json();
-                
-                todosLosArticulos = [];
-                revistaData.numeros.forEach(num => {
-                    num.articulos.forEach(art => {
-                        todosLosArticulos.push({ ...art, numero: num.numero, fecha: num.fecha });
-                    });
-                });
-                
-                articulosFiltrados = [...todosLosArticulos];
-                renderizarNumeros(revistaData.numeros);
-                inicializarBuscador();
-                
-            } catch (error) {
-                console.error('Error cargando revista:', error);
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 1rem; color: #d32f2f;">
-                        <i class="fas fa-exclamation-triangle"></i> Error al cargar los números.
-                        <br style="font-size: 0.9rem;">Por favor, recarga la página.
-                    </div>
-                `;
-            }
-        }
-
-        // ============================================================
-        // INICIALIZAR BUSCADOR
-        // ============================================================
-        
-        function inicializarBuscador() {
-            const searchInput = document.getElementById('searchInput');
-            const clearButton = document.getElementById('clearSearch');
-            
-            if (!searchInput) return;
-            
-            searchInput.addEventListener('input', function() {
-                filtrarArticulos(this.value);
-            });
-            
-            if (clearButton) {
-                clearButton.addEventListener('click', function() {
-                    searchInput.value = '';
-                    filtrarArticulos('');
-                    searchInput.focus();
-                });
-            }
-            
-            searchInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    this.value = '';
-                    filtrarArticulos('');
-                    this.blur();
-                }
-            });
-        }
-
-        // ============================================================
-        // CARGAR COMPONENTES E INICIALIZAR
-        // ============================================================
-        
-        (async function loadComponents() {
-            try {
-                const response = await fetch('componentes.html');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                
-                const html = await response.text();
-                const temp = document.createElement('div');
-                temp.innerHTML = html;
-                
-                const templates = temp.querySelectorAll('template');
-                templates.forEach(template => {
-                    document.body.appendChild(template.cloneNode(true));
-                });
-                
-                const scripts = temp.querySelectorAll('script');
-                scripts.forEach(script => {
-                    const newScript = document.createElement('script');
-                    newScript.textContent = script.textContent;
-                    document.body.appendChild(newScript);
-                });
-                
-                console.log('Componentes cargados correctamente');
-                await cargarRevista();
-                
-            } catch (error) {
-                console.error('Error cargando componentes:', error);
-                document.body.insertAdjacentHTML('afterbegin', 
-                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer.</div>'
-                );
-                await cargarRevista();
-            }
-        })();
-    </script>
 
 </body>
 </html>

@@ -6,6 +6,9 @@
             "portada": "Revista/Números/No_0/Portada.jpg",
             "archivoPDF": "Revista/Números/No_0/No_0.pdf",
             "archivoHTML": "Revista/Números/No_0/No_0.html",
+            "destacado": true,
+            "disponible": true,
+            "descripcion": "Edición inaugural con artículos de revisión, divulgación y trabajos destacados de la asignatura Proyecto Integrador.",
             "articulos": [
                 {
                     "titulo": "Uso de hojas de árbol para la creación de macetas biodegradables",
@@ -36,6 +39,7 @@
             "portada": "Revista/Números/No_1/Portada.jpg",
             "archivoPDF": "Revista/Números/No_1/No_1.pdf",
             "archivoHTML": "Revista/Números/No_1/No_1.html",
+            "disponible": false,
             "articulos": [
                 {
                     "titulo": "Entrevista: El futuro de la biotecnología en México",
@@ -73,6 +77,7 @@
             "portada": "Revista/Números/No_2/Portada.jpg",
             "archivoPDF": "Revista/Números/No_2/No_2.pdf",
             "archivoHTML": "Revista/Números/No_2/No_2.html",
+            "disponible": false,
             "articulos": [
                 {
                     "titulo": "Biotecnología agrícola: Alimentos del futuro",

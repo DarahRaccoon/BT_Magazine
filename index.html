@@ -1,135 +1,121 @@
 <!DOCTYPE html>
 <html lang="es">
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BT_Magazine</title>
-    
+    <meta name="theme-color" content="#f9fbf9">
+
     <!-- Metaetiquetas para SEO y presentación en redes -->
-    <meta name="description" content="Archivo de recursos de estudio de asignaturas para Ingeniería en biotecnología.">
+    <meta name="description" content="Revista estudiantil abierta de Ingeniería en Biotecnología en la UPSIN. Por y para alumnos.">
     <meta property="og:title" content="BT_Magazine - Revista estudiantil">
     <meta property="og:description" content="Publicaciones académicas de la comunidad de biotecnología. Por y para alumnos.">
     <meta property="og:type" content="website">
-    
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="website_resources/images/hero_background.jpg" fetchpriority="high">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=20261225">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="components-loader.js?v=20261225"></script>
+    <script src="js/index.js?v=20261225" defer></script>
 </head>
 <body>
 
-    <!-- Encabezado con navegación -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+    <!-- Encabezado con navegación -->
     <main-header></main-header>
 
-    <main>
-        <!-- Sección de inicio con presentación -->
-        <section id="inicio" class="hero" style="background-image: url(website_resources/images/hero_background.jpg);">
+    <main id="contenido" tabindex="-1">
+        <!-- 1. Hero con micro-descripción y CTAs -->
+        <section id="inicio" class="hero">
+            <img class="hero__bg" src="website_resources/images/hero_background.jpg" alt="" width="6048" height="4024" fetchpriority="high">
             <div class="container hero__container">
                 <div class="hero__content">
-                    <h2 class="hero__title">Revista de Ingeniería en Biotecnología</h2>
-                    <p class="hero__subtitle">Publicaciones académicas en el campo de la biotecnología.<br>Por y para alumnos.</p>
+                    <h1 class="hero__title">Revista de Ingeniería en Biotecnología</h1>
+                    <p class="hero__subtitle">
+                        Un espacio abierto y colaborativo hecho por y para estudiantes, dedicado a difundir proyectos integradores, investigación y divulgación científica.
+                    </p>
+                    <div class="btn-group">
+                        <a href="para_leer.html" class="btn btn--accent">
+                            Explorar números <i class="fas fa-book-open" aria-hidden="true"></i>
+                        </a>
+                        <a href="para_enviar.html" class="btn btn--hero-outline">
+                            Quiero publicar <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 1: ¿Qué es este proyecto? -->
+        <!-- 2. Último número (Tarjeta horizontal asimétrica) -->
         <section class="section section-light">
             <div class="container">
-                <div class="grid grid--2cols grid--center" style="gap: 3rem;">
-                    <div class="hero__content" style="max-width: 100%;">
-                        <h2 class="section-header__title">¿Qué es BT_Magazine?</h2>
-                        <p class="section-header__subtitle">BT_Magazine es una revista estudiantil creada por y para los alumnos de la carrera de Ingeniería en Biotecnología en la Universidad Politécnica de Sinaloa (UPSIN).</p>
-                         <p class="section-header__subtitle">Su objetivo es familiarizar a los estudiantes con el proceso de publicación académica, dar visibilidad a los trabajos de la asignatura Proyecto Integrador y generar un archivo de consulta para futuras generaciones.</p>
-                        <p class="section-header__subtitle">Todos los números están disponibles para su consulta y descarga gratuita en esta web.</p>
+                <article class="latest-issue">
+                    <div class="latest-issue__media">
+                        <img src="Revista/Números/No_0/Portada.jpg" alt="Portada del Número 0 de BT_Magazine" width="2071" height="3682" loading="lazy" decoding="async" data-latest-cover>
                     </div>
-                    <div class="media media--cover media--5-3">
-                        <img src="https://images.pexels.com/photos/267705/pexels-photo-267705.jpeg" alt="Ilustración alusiva a una biblioteca">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 2: ¿Cómo colaborar? -->
-        <section class="section section-gray">
-            <div class="container">
-                <div class="grid grid--2cols grid--center" style="gap: 3rem; direction: rtl;">
-                    <div class="hero__content" style="max-width: 100%; direction: ltr;">
-                        <h2 class="section-header__title">¿Cómo publicar en la revista?</h2>
-                        <p class="section-header__subtitle">La revista acepta artículos de investigación, reviews y publicaciones especiales (divulgación, ensayos, producciones artísticas, etc.).</p>
-                        <p class="section-header__subtitle">Los envíos se realizan en los periodos de abril y agosto, coincidiendo con los ciclos de la asignatura Proyecto Integrador. Todos los artículos son revisados por docentes y pares académicos.</p>
-                        <div class="btn-group" style="margin-top: 1.5rem;">
-                            <a href="para_enviar.html" class="btn btn--primary">Guías de envío <i class="fa-regular fa-pen-to-square"></i></a>
+                    <div class="latest-issue__body">
+                        <span class="latest-issue__badge">Último número</span>
+                        <h2 class="latest-issue__title" data-latest-title>Número 0 · Agosto 2026</h2>
+                        <p class="latest-issue__desc" data-latest-desc>
+                            Edición inaugural con artículos de revisión, divulgación y trabajos destacados de la asignatura Proyecto Integrador.
+                        </p>
+                        <div class="btn-group">
+                            <a href="Revista/Números/No_0/No_0.pdf" class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-latest-view>
+                                Leer ahora <i class="fas fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (abre PDF en una pestaña nueva)</span>
+                            </a>
+                            <a href="Revista/Números/No_0/No_0.pdf" class="btn btn--outline" target="_blank" rel="noopener noreferrer" download data-latest-download>
+                                Descargar PDF <i class="fas fa-download" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
-                    <div class="media media--cover media--5-3">
-                        <img src="https://images.pexels.com/photos/7709101/pexels-photo-7709101.jpeg" alt="Ilustración de colaboración">
-                    </div>
-                </div>
+                </article>
             </div>
         </section>
 
-        <!-- SECCIÓN 3: Licencia abierta -->
-        <section class="section section-light">
+        <!-- 3. Bloques explicativos breves: Lectura y Publicación -->
+        <section class="section section-gray">
             <div class="container">
-                <div class="grid grid--2cols grid--center" style="gap: 3rem;">
-                    <div class="hero__content">
-                        <h2 class="section-header__title">Contenido abierto y libre</h2>
-                        <p class="section-header__subtitle">Todo el contenido de la revista está bajo licencia <strong>CC-BY-SA 4.0</strong>, lo que significa que puedes compartirlo y adaptarlo libremente, incluso con fines comerciales, siempre que reconozcas la autoría y compartas bajo la misma licencia.</p>
-                        <p class="section-header__subtitle">El código fuente de la web también es de acceso abierto y está alojado en GitHub, permitiendo que cualquier persona pueda contribuir a su mejora.</p>
+                <div class="grid grid--2cols editorial-routes">
+
+                    <div class="route-card">
+                        <div class="route-card__icon">
+                            <i class="fas fa-book-reader" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="route-card__title">Para lectores</h3>
+                        <p class="route-card__text">
+                            Accede libremente a todos los números publicados. Puedes filtrar por año, buscar temas específicos o descargar los artículos en formato PDF.
+                        </p>
+                        <a href="para_leer.html" class="route-card__link">
+                            Ir al catálogo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
-                    <div class="media media--cover media--5-3">
-                        <img src="https://images.pexels.com/photos/3782228/pexels-photo-3782228.jpeg" alt="Ilustración de licencia abierta">
+
+                    <div class="route-card">
+                        <div class="route-card__icon">
+                            <i class="fas fa-feather-alt" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="route-card__title">Para autores</h3>
+                        <p class="route-card__text">
+                            Recibimos artículos de divulgación, reseñas y proyectos integradores en dos convocatorias anuales (abril y agosto). Revisa la plantilla antes de enviar.
+                        </p>
+                        <a href="para_enviar.html" class="route-card__link">
+                            Ver guías de envío <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
+
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Pie de página -->
-
     <main-footer></main-footer>
 
-    <script>
-        
-        // Cargar y definir componentes ANTES de que se rendericen
-        
-        (async function loadComponents() {
-            try {
-                const response = await fetch('componentes.html');
-                if (!response.ok) throw new Error(`HTTP ${response.status}: No se pudo cargar componentes.html`);
-                
-                const html = await response.text();
-                
-                // Crear un contenedor temporal para extraer templates y script
-                const temp = document.createElement('div');
-                temp.innerHTML = html;
-                
-                // Agregar los templates al body
-                const templates = temp.querySelectorAll('template');
-                templates.forEach(template => {
-                    document.body.appendChild(template.cloneNode(true));
-                });
-                
-                // Ejecutar el script que define los custom elements
-                const scripts = temp.querySelectorAll('script');
-                scripts.forEach(script => {
-                    const newScript = document.createElement('script');
-                    newScript.textContent = script.textContent;
-                    document.body.appendChild(newScript);
-                });
-                
-                console.log('Componentes cargados correctamente');
-            } catch (error) {
-                console.error('Error cargando componentes:', error);
-                // Fallback visual para desarrollo
-                document.body.insertAdjacentHTML('afterbegin', 
-                    '<div style="background:#f8d7da; color:#721c24; padding:1rem; text-align:center;">⚠️ Error al cargar header/footer. Verifica que components.html existe.</div>'
-                );
-            }
-        })();
-    </script>
-    
 </body>
 </html>
