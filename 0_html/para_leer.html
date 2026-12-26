@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-root="..">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Estudiantil - BT_Magazine</title>
+    <meta name="theme-color" content="#f7f9fc">
+
+    <meta name="description" content="Revista estudiantil de Ingeniería en Biotecnología - Artículos, investigaciones y más.">
+    <meta property="og:title" content="Revista Estudiantil - BT_Magazine">
+    <meta property="og:description" content="Publicaciones académicas de la comunidad de biotecnología">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="preload" href="../assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="../0_css/styles.css?v=20261225h">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="../0_js/components-loader.js?v=20261225h"></script>
+    <script src="../0_js/para-leer.js?v=20261225h" defer></script>
+</head>
+<body class="publicaciones-page">
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <main-header></main-header>
+
+    <main id="contenido" tabindex="-1">
+        <section id="inicio" class="hero">
+            <picture>
+                <source type="image/avif" sizes="100vw"
+                    srcset="../website_resources/images/responsive/publicaciones-640.avif 640w,
+                            ../website_resources/images/responsive/publicaciones-1280.avif 1280w,
+                            ../website_resources/images/responsive/publicaciones-1920.avif 1920w">
+                <source type="image/webp" sizes="100vw"
+                    srcset="../website_resources/images/responsive/publicaciones-640.webp 640w,
+                            ../website_resources/images/responsive/publicaciones-1280.webp 1280w,
+                            ../website_resources/images/responsive/publicaciones-1920.webp 1920w">
+                <img class="hero__bg"
+                    src="../website_resources/images/responsive/publicaciones-1280.jpg"
+                    srcset="../website_resources/images/responsive/publicaciones-640.jpg 640w,
+                            ../website_resources/images/responsive/publicaciones-1280.jpg 1280w,
+                            ../website_resources/images/responsive/publicaciones-1920.jpg 1920w"
+                    sizes="100vw" alt="" width="5800" height="1935" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Publicaciones</h1>
+                    <p class="hero__subtitle">Explora las publicaciones de la comunidad de Ingeniería en Biotecnología.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="numeros" class="section">
+            <div class="container">
+                <div class="section-header section-header--compact">
+                    <h2><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Números publicados</h2>
+                    <p>Descarga o visualiza cada número completo de nuestra revista estudiantil.</p>
+                </div>
+
+                <div class="buscador__bar">
+                    <div class="buscador__bar-row">
+                        <label class="sr-only" for="searchInput">Buscar publicaciones por título, autor o palabra clave</label>
+                        <input type="search" id="searchInput" class="buscador__input"
+                               placeholder="Título, autor o palabra clave...">
+                        <button id="clearSearch" class="buscador__clear" type="button">
+                            <i class="fas fa-times" aria-hidden="true"></i> Limpiar
+                        </button>
+                    </div>
+                    <div class="buscador__stats" id="filterCount" aria-live="polite">
+                        Mostrando todos los artículos
+                    </div>
+                </div>
+
+                <noscript>
+                    <div class="empty-state">
+                        <p>El catálogo interactivo requiere JavaScript. Puedes <a href="../Revista/Números/No_0/No_0.pdf" target="_blank" rel="noopener noreferrer">ver el Número 0 (PDF)</a>.</p>
+                    </div>
+                </noscript>
+
+                <div id="cards-container">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando números...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main-footer></main-footer>
+
+</body>
+</html>

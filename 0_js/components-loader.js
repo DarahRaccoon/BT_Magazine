@@ -3,6 +3,11 @@
 
     const STORAGE_KEY = 'bt_theme';
     const root = document.documentElement;
+    const siteRoot = root.dataset.root || '.';
+
+    function siteUrl(path) {
+        return `${siteRoot}/${String(path).replace(/^\/+/, '')}`;
+    }
 
     function getInitialTheme() {
         let savedTheme = null;
@@ -26,7 +31,7 @@
             meta.name = 'theme-color';
             document.head.appendChild(meta);
         }
-        meta.setAttribute('content', theme === 'dark' ? '#0d1218' : '#f9fbf9');
+        meta.setAttribute('content', theme === 'dark' ? '#0b1118' : '#f7f9fc');
     }
 
     function applyTheme(theme) {
@@ -56,16 +61,15 @@
     const headerHTML = `
         <header class="header">
             <div class="container header__container">
-                <div class="logo">
-                    <a href="index.html" class="nav__link logo__link" aria-label="BT_Magazine, ir al inicio">
-                        <span class="logo__text"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> BT_Magazine</span>
-                    </a>
-                </div>
-                <nav class="nav" aria-label="Navegación principal">
+                <a href="${siteUrl('index.html')}" class="logo__link" aria-label="BT_Magazine, ir al inicio">
+                    <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                    <span class="logo__text">BT_Magazine</span>
+                </a>
+                <nav aria-label="Navegación principal">
                     <ul class="nav__list">
-                        <li><a href="para_leer.html" class="nav__link">Para Leer</a></li>
-                        <li><a href="para_enviar.html" class="nav__link">Para enviar</a></li>
-                        <li><a href="licencia.html" class="nav__link" aria-label="Licencia"><i class="fa-brands fa-creative-commons" aria-hidden="true"></i></a></li>
+                        <li><a href="${siteUrl('0_html/para_leer.html')}" class="nav__link">Para Leer</a></li>
+                        <li><a href="${siteUrl('0_html/para_enviar.html')}" class="nav__link">Para enviar</a></li>
+                        <li><a href="${siteUrl('0_html/licencia.html')}" class="nav__link" aria-label="Licencia"><i class="fa-brands fa-creative-commons" aria-hidden="true"></i></a></li>
                         <li><span aria-hidden="true">|</span></li>
                         <li>
                             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema oscuro">
@@ -89,7 +93,7 @@
                     </div>
                     <div class="footer__license">
                         <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">
-                            <img alt="Licencia Creative Commons BY-SA 4.0" width="88" height="31" loading="lazy" decoding="async" src="assets/cc-by-sa-4.0.png" />
+                            <img alt="Licencia Creative Commons BY-SA 4.0" width="88" height="31" loading="lazy" decoding="async" src="${siteUrl('assets/cc-by-sa-4.0.png')}" />
                         </a>
                     </div>
                 </div>
@@ -105,9 +109,10 @@
         }
 
         markActiveLink() {
-            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const currentPath = new URL(window.location.href).pathname;
             this.querySelectorAll('.nav__list a[href]').forEach((link) => {
-                if (link.getAttribute('href') === currentPage) {
+                const linkPath = new URL(link.getAttribute('href'), window.location.href).pathname;
+                if (linkPath === currentPath) {
                     link.setAttribute('aria-current', 'page');
                 }
             });

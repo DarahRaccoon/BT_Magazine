@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-root=".">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BT_Magazine</title>
-    <meta name="theme-color" content="#f9fbf9">
+    <meta name="theme-color" content="#f7f9fc">
 
     <!-- Metaetiquetas para SEO y presentación en redes -->
     <meta name="description" content="Revista estudiantil abierta de Ingeniería en Biotecnología en la UPSIN. Por y para alumnos.">
@@ -16,14 +16,13 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="preload" href="assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="website_resources/images/hero_background.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261225">
+    <link rel="stylesheet" href="0_css/styles.css?v=20261225h">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <script src="components-loader.js?v=20261225"></script>
-    <script src="js/index.js?v=20261225" defer></script>
+    <script src="0_js/components-loader.js?v=20261225h"></script>
+    <script src="0_js/index.js?v=20261225h" defer></script>
 </head>
-<body>
+<body class="index-page">
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -33,7 +32,22 @@
     <main id="contenido" tabindex="-1">
         <!-- 1. Hero con micro-descripción y CTAs -->
         <section id="inicio" class="hero">
-            <img class="hero__bg" src="website_resources/images/hero_background.jpg" alt="" width="6048" height="4024" fetchpriority="high">
+            <picture>
+                <source type="image/avif" sizes="100vw"
+                    srcset="website_resources/images/responsive/hero_background-640.avif 640w,
+                            website_resources/images/responsive/hero_background-1280.avif 1280w,
+                            website_resources/images/responsive/hero_background-1920.avif 1920w">
+                <source type="image/webp" sizes="100vw"
+                    srcset="website_resources/images/responsive/hero_background-640.webp 640w,
+                            website_resources/images/responsive/hero_background-1280.webp 1280w,
+                            website_resources/images/responsive/hero_background-1920.webp 1920w">
+                <img class="hero__bg"
+                    src="website_resources/images/responsive/hero_background-1280.jpg"
+                    srcset="website_resources/images/responsive/hero_background-640.jpg 640w,
+                            website_resources/images/responsive/hero_background-1280.jpg 1280w,
+                            website_resources/images/responsive/hero_background-1920.jpg 1920w"
+                    sizes="100vw" alt="" width="6048" height="4024" fetchpriority="high" decoding="async">
+            </picture>
             <div class="container hero__container">
                 <div class="hero__content">
                     <h1 class="hero__title">Revista de Ingeniería en Biotecnología</h1>
@@ -41,10 +55,10 @@
                         Un espacio abierto y colaborativo hecho por y para estudiantes, dedicado a difundir proyectos integradores, investigación y divulgación científica.
                     </p>
                     <div class="btn-group">
-                        <a href="para_leer.html" class="btn btn--accent">
+                        <a href="0_html/para_leer.html" class="btn" data-variant="accent">
                             Explorar números <i class="fas fa-book-open" aria-hidden="true"></i>
                         </a>
-                        <a href="para_enviar.html" class="btn btn--hero-outline">
+                        <a href="0_html/para_enviar.html" class="btn" data-variant="hero-outline">
                             Quiero publicar <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -52,24 +66,24 @@
             </div>
         </section>
 
-        <!-- 2. Último número (Tarjeta horizontal asimétrica) -->
-        <section class="section section-light">
+        <!-- 2. Último número (fila destacada) -->
+        <section class="section">
             <div class="container">
                 <article class="latest-issue">
                     <div class="latest-issue__media">
                         <img src="Revista/Números/No_0/Portada.jpg" alt="Portada del Número 0 de BT_Magazine" width="2071" height="3682" loading="lazy" decoding="async" data-latest-cover>
                     </div>
                     <div class="latest-issue__body">
-                        <span class="latest-issue__badge">Último número</span>
-                        <h2 class="latest-issue__title" data-latest-title>Número 0 · Agosto 2026</h2>
-                        <p class="latest-issue__desc" data-latest-desc>
+                        <span>Último número</span>
+                        <h2 data-latest-title>Número 0 · Agosto 2026</h2>
+                        <p data-latest-desc>
                             Edición inaugural con artículos de revisión, divulgación y trabajos destacados de la asignatura Proyecto Integrador.
                         </p>
                         <div class="btn-group">
-                            <a href="Revista/Números/No_0/No_0.pdf" class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-latest-view>
+                            <a href="Revista/Números/No_0/No_0.pdf" class="btn" data-variant="primary" target="_blank" rel="noopener noreferrer" data-latest-view>
                                 Leer ahora <i class="fas fa-arrow-right" aria-hidden="true"></i><span class="sr-only"> (abre PDF en una pestaña nueva)</span>
                             </a>
-                            <a href="Revista/Números/No_0/No_0.pdf" class="btn btn--outline" target="_blank" rel="noopener noreferrer" download data-latest-download>
+                            <a href="Revista/Números/No_0/No_0.pdf" class="btn" data-variant="outline" target="_blank" rel="noopener noreferrer" download data-latest-download>
                                 Descargar PDF <i class="fas fa-download" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -79,32 +93,28 @@
         </section>
 
         <!-- 3. Bloques explicativos breves: Lectura y Publicación -->
-        <section class="section section-gray">
+        <section class="section">
             <div class="container">
-                <div class="grid grid--2cols editorial-routes">
+                <div class="editorial-routes">
 
                     <div class="route-card">
-                        <div class="route-card__icon">
-                            <i class="fas fa-book-reader" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="route-card__title">Para lectores</h3>
-                        <p class="route-card__text">
+                        <i class="fas fa-book-reader" aria-hidden="true"></i>
+                        <h3>Para lectores</h3>
+                        <p>
                             Accede libremente a todos los números publicados. Puedes filtrar por año, buscar temas específicos o descargar los artículos en formato PDF.
                         </p>
-                        <a href="para_leer.html" class="route-card__link">
+                        <a href="0_html/para_leer.html">
                             Ir al catálogo <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
 
                     <div class="route-card">
-                        <div class="route-card__icon">
-                            <i class="fas fa-feather-alt" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="route-card__title">Para autores</h3>
-                        <p class="route-card__text">
+                        <i class="fas fa-feather-alt" aria-hidden="true"></i>
+                        <h3>Para autores</h3>
+                        <p>
                             Recibimos artículos de divulgación, reseñas y proyectos integradores en dos convocatorias anuales (abril y agosto). Revisa la plantilla antes de enviar.
                         </p>
-                        <a href="para_enviar.html" class="route-card__link">
+                        <a href="0_html/para_enviar.html">
                             Ver guías de envío <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>

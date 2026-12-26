@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-root="..">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Licencia - BT_Magazine</title>
-    <meta name="theme-color" content="#f9fbf9">
+    <meta name="theme-color" content="#f7f9fc">
 
     <!-- Metaetiquetas para SEO -->
     <meta name="description" content="Información sobre la licencia CC BY-SA 4.0 del material de estudio.">
     <meta property="og:title" content="Licencia - BT_Magazine">
     <meta property="og:description" content="Material de estudio colaborativo bajo licencia Creative Commons">
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="preload" href="assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="website_resources/images/licencia_back.jpg" fetchpriority="high">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="preload" href="../assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261225">
+    <link rel="stylesheet" href="../0_css/styles.css?v=20261225h">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <script src="components-loader.js?v=20261225"></script>
+    <script src="../0_js/components-loader.js?v=20261225h"></script>
 </head>
 <body>
 
@@ -33,7 +32,22 @@
         <!-- Sección de inicio con presentación -->
 
         <section id="inicio" class="hero">
-            <img class="hero__bg" src="website_resources/images/licencia_back.jpg" alt="" width="3564" height="2851" fetchpriority="high">
+            <picture>
+                <source type="image/avif" sizes="100vw"
+                    srcset="../website_resources/images/responsive/licencia_back-640.avif 640w,
+                            ../website_resources/images/responsive/licencia_back-1280.avif 1280w,
+                            ../website_resources/images/responsive/licencia_back-1920.avif 1920w">
+                <source type="image/webp" sizes="100vw"
+                    srcset="../website_resources/images/responsive/licencia_back-640.webp 640w,
+                            ../website_resources/images/responsive/licencia_back-1280.webp 1280w,
+                            ../website_resources/images/responsive/licencia_back-1920.webp 1920w">
+                <img class="hero__bg"
+                    src="../website_resources/images/responsive/licencia_back-1280.jpg"
+                    srcset="../website_resources/images/responsive/licencia_back-640.jpg 640w,
+                            ../website_resources/images/responsive/licencia_back-1280.jpg 1280w,
+                            ../website_resources/images/responsive/licencia_back-1920.jpg 1920w"
+                    sizes="100vw" alt="" width="3564" height="2851" fetchpriority="high" decoding="async">
+            </picture>
             <div class="container hero__container">
                 <div class="hero__content">
                     <h1 class="hero__title">Licencia</h1>
@@ -43,37 +57,35 @@
         </section>
 
         <!-- Sección de licencia -->
-        <section id="licencia" class="section section-gray">
+        <section id="licencia" class="section section--muted">
             <div class="container">
-                <div class="card card--licencia">
+                <div class="licencia">
                     <div class="licencia__icons" aria-hidden="true">
                         <i class="fab fa-creative-commons fa-3x"></i>
                         <i class="fab fa-creative-commons-by fa-3x"></i>
                         <i class="fab fa-creative-commons-sa fa-3x"></i>
                     </div>
 
-                    <div class="licencia__title-wrap">
-                        <h2 class="section-header__title">⚖️ Licencia CC BY-SA 4.0</h2>
-                    </div>
+                    <h2>⚖️ Licencia CC BY-SA 4.0</h2>
 
                     <div>
                         <p>Con objeto de mantener la información de estos resúmenes libre y abierta para todo público, este trabajo está bajo una <strong>licencia CC BY-SA 4.0</strong>.</p>
 
                         <p><strong>Eres libre de:</strong></p>
 
-                        <ul class="list--bullet list--bullet-arrow">
+                        <ul>
                             <li><i class="fas fa-check" aria-hidden="true"></i> <strong>Compartir:</strong> Puedes copiar y redistribuir el material en cualquier medio o formato.</li>
                             <li><i class="fas fa-check" aria-hidden="true"></i> <strong>Adaptar:</strong> Puedes remezclar y transformar el material de origen, así como construir a partir de este, todo con cualquier propósito, incluso comercial.</li>
                         </ul>
 
                         <p><strong>Bajo las siguientes condiciones:</strong></p>
 
-                        <ul class="list--bullet list--bullet-arrow">
+                        <ul>
                             <li><i class="fas fa-asterisk" aria-hidden="true"></i> <strong>Atribución:</strong> Debes reconocer la autoría de forma adecuada.</li>
                             <li><i class="fas fa-asterisk" aria-hidden="true"></i> <strong>Compartir Igual:</strong> Si remezclas, transformas o creas a partir del material, debes distribuir tu contribución bajo la misma licencia.</li>
                         </ul>
 
-                        <p class="licencia__more">Más información sobre la licencia CC BY-SA 4.0 en <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons</a>.</p>
+                        <p>Más información sobre la licencia CC BY-SA 4.0 en <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons</a>.</p>
                     </div>
                 </div>
             </div>

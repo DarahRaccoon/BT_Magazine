@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const ASSET_VERSION = '20261225';
+    const ASSET_VERSION = '20261225h';
     const cover = document.querySelector('[data-latest-cover]');
     const title = document.querySelector('[data-latest-title]');
     const desc = document.querySelector('[data-latest-desc]');
